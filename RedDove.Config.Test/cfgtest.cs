@@ -8,6 +8,7 @@ using System;
 using System.Text.RegularExpressions;
 using System.Numerics;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace RedDove.Config.Test
 {
@@ -22,6 +23,19 @@ namespace RedDove.Config.Test
     public class ConfigTest
     {
         private static readonly Regex SeparatorPattern = new Regex(@"^-- ([A-Z]\d+) -+");
+
+        [TestMethod]
+        public void DisplayRuntimeVersion()
+        {
+            Console.WriteLine(
+                $"Framework: {RuntimeInformation.FrameworkDescription}");
+
+            Console.WriteLine(
+                $"Runtime version: {Environment.Version}");
+
+            Console.WriteLine(
+                $"Target framework: {AppContext.TargetFrameworkName}");
+        }
 
         private IReadOnlyDictionary<string, string> LoadData(string filename)
         {
