@@ -9,6 +9,8 @@ on:
   schedule:  # at 03:06 on day-of-month 11
     - cron: '6 3 11 * *'
 
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
@@ -19,7 +21,7 @@ jobs:
         dotnet-version: ['6.0.x', '8.0.x', '9.0.x']
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install OpenSSL 1.1
       if: ${{ matrix.os == 'ubuntu-latest' }}
       run: |
@@ -30,7 +32,7 @@ jobs:
       #with:
         #dotnet-version: '6.0.x'
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: ${{ matrix.dotnet-version }}
     - name: Run tests on Windows after setting HOME environment variable
