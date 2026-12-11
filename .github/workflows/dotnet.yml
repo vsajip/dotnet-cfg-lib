@@ -14,6 +14,10 @@ on:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+
+    env:
+      DOTNET_ROLL_FORWARD: LatestMajor
+
     strategy:
       fail-fast: false
       matrix:
@@ -50,4 +54,4 @@ jobs:
         cd RedDove.Config
         dotnet build
         cd ../RedDove.Config.Test
-        dotnet test --roll-forward LatestMajor
+        dotnet test
