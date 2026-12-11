@@ -24,16 +24,18 @@ namespace RedDove.Config.Test
     {
         private static readonly Regex SeparatorPattern = new Regex(@"^-- ([A-Z]\d+) -+");
 
+        public TestContext TestContext { get; set; }
+
         [TestMethod]
         public void DisplayRuntimeVersion()
         {
-            Console.WriteLine(
+            TestContext.WriteLine(
                 $"Framework: {RuntimeInformation.FrameworkDescription}");
 
-            Console.WriteLine(
+            TestContext.WriteLine(
                 $"Runtime version: {Environment.Version}");
 
-            Console.WriteLine(
+            TestContext.WriteLine(
                 $"Target framework: {AppContext.TargetFrameworkName}");
         }
 

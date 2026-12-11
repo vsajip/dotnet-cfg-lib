@@ -43,11 +43,11 @@ jobs:
         cd RedDove.Config
         dotnet build
         cd ../RedDove.Config.Test
-        dotnet test
+        dotnet test --logger "console;verbosity=detailed"
     - name: Run tests on POSIX
       if: ${{ matrix.os != 'windows-latest' }}
       run: |
         cd RedDove.Config
         dotnet build
         cd ../RedDove.Config.Test
-        dotnet test
+        dotnet test --logger "console;verbosity=detailed"
